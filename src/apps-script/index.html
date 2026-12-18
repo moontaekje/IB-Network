@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MYP 용어길잡이 — IB MYP 용어 정리·퀴즈·순위표</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Gowun Batang"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#F8F9FB',
+            subtle: '#EEF1F5',
+            rule: '#DCE2EA',
+            ink: '#111827',
+            body: '#374151',
+            muted: '#556070',
+            accent: '#1B3B6F',
+            accentHover: '#142D56',
+            accentSoft: '#ECF1F8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { font-family: "Noto Sans KR", sans-serif; background: #F8F9FB; color: #111827; word-break: keep-all; overflow-wrap: break-word; scroll-behavior: smooth; }
+    h1, h2, h3, .font-editorial { font-family: "Gowun Batang", Georgia, serif; text-wrap: balance; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid #1B3B6F; outline-offset: 2px; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 14mm; }
+      body { background: #fff !important; font-size: 10pt; }
+      .no-print { display: none !important; }
+      .print-avoid { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink antialiased min-h-screen flex flex-col">
+  <!-- Top Bar (3-zone contract) -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-rule">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+      <button type="button" data-nav="glossary" class="font-serif text-lg font-bold tracking-tight text-ink whitespace-nowrap shrink-0">
+        MYP 용어길잡이
+      </button>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted" aria-label="주요 메뉴">
+        <button type="button" data-nav="glossary" class="nav-link py-1 border-b-2 border-transparent hover:text-ink transition-colors whitespace-nowrap shrink-0">용어 정리</button>
+        <button type="button" data-nav="quiz" class="nav-link py-1 border-b-2 border-transparent hover:text-ink transition-colors whitespace-nowrap shrink-0">10문항 퀴즈</button>
+        <button type="button" data-nav="leaderboard" class="nav-link py-1 border-b-2 border-transparent hover:text-ink transition-colors whitespace-nowrap shrink-0">반 순위표</button>
+        <button type="button" id="print-btn-nav" class="py-1 border-b-2 border-transparent hover:text-ink transition-colors whitespace-nowrap shrink-0">인쇄 자료</button>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" id="header-cta" data-nav="quiz" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-accent hover:bg-accentHover rounded-md transition-colors whitespace-nowrap shrink-0">
+          퀴즈 시작
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="md:hidden p-2 text-ink border border-rule rounded-md" aria-label="메뉴 열기" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-rule bg-white px-5 py-3">
+      <div class="flex flex-col gap-1 text-sm font-medium">
+        <button type="button" data-nav="glossary" class="text-left py-2.5 text-ink">용어 정리</button>
+        <button type="button" data-nav="quiz" class="text-left py-2.5 text-ink">10문항 퀴즈</button>
+        <button type="button" data-nav="leaderboard" class="text-left py-2.5 text-ink">반 순위표</button>
+        <button type="button" id="print-btn-mobile" class="text-left py-2.5 text-muted">인쇄 자료</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-root" class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-8 sm:py-12"></main>
+
+  <!-- Term Detail Drawer -->
+  <div id="drawer-backdrop" class="no-print fixed inset-0 z-40 bg-ink/35 hidden" aria-hidden="true"></div>
+  <aside id="term-drawer" class="no-print fixed top-0 right-0 z-50 h-full w-full max-w-2xl bg-white border-l border-rule overflow-y-auto translate-x-full transition-transform duration-200" aria-label="용어 상세 설명"></aside>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 text-sm font-medium text-white bg-ink rounded-md shadow-lg"></div>
+
+  <!-- Footer -->
+  <footer class="no-print border-t border-rule bg-white mt-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-muted">
+      <p>MYP 용어길잡이 · ‘좋은 수업을 함께 만들어가다 보면 그것이 곧 IB’ · 관심학교·인증학교 공동 연구 자료</p>
+      <p id="footer-storage-note">Google 시트 연동 대기 중</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var CATEGORIES = [
+        { id: '철학과 학습자', code: '01', short: '철학·학습자' },
+        { id: '수업 설계의 뼈대', code: '02', short: '수업 설계' },
+        { id: '배우는 힘과 방법', code: '03', short: '학습·교수법' },
+        { id: '성장을 돕는 평가', code: '04', short: '평가·피드백' },
+        { id: '실천과 성장 여정', code: '05', short: '실천·여정' },
+      ];
+
+      var AUDIENCES = {
+        student: { label: '학생용', role: '학생' },
+        parent: { label: '학부모용', role: '학부모' },
+        teacher: { label: '교원용', role: '교원' },
+      };
+
+      var PRESET_CLASSES = [
+        '1학년 1반', '1학년 2반', '1학년 3반',
+        '2학년 1반', '2학년 2반', '2학년 3반',
+        '3학년 1반', '3학년 2반', '3학년 3반',
+        '교원 연수', '학부모 연수',
+      ];
+
+      var HAS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+
+      var state = {
+        view: 'glossary',
+        loading: true,
+        loadError: '',
+        isSheetConnected: Boolean(HAS_GAS),
+        terms: [],
+        quizzes: [],
+        leaderboard: [],
+        audience: loadLS('myp_audience', 'student'),
+        category: '전체',
+        search: '',
+        layout: 'card',
+        onlyUnstudied: false,
+        studied: loadLS('myp_studied', []),
+        drawerTermId: null,
+        drawerCompareAll: false,
+
+        // Quiz state
+        quizPhase: 'lobby', // lobby | active | result
+        playerRole: '학생',
+        playerClassPreset: '1학년 1반',
+        playerClassCustom: '',
+        playerName: '',
+        quizItems: [],
+        quizIndex: 0,
+        selectedOption: null,
+        answers: [],
+        elapsedSec: 0,
+        timerId: null,
+        saveState: 'idle', // idle | saving | saved | error
+        saveMessage: '',
+        lastRecordId: null,
+        reviewOnlyWrong: false,
+
+        // Leaderboard state
+        lbClass: '전체',
+        lbRole: '전체',
+        lbBestOnly: true,
+        lbRefreshing: false,
+      };
+
+      /* ---------- Utilities ---------- */
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function loadLS(key, fallback) {
+        try {
+          var v = localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveLS(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.classList.add('hidden'); }, 2600);
+      }
+
+      function fmtTimer(sec) {
+        var s = Math.max(0, Math.floor(sec || 0));
+        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      }
+
+      function fmtDurationKo(sec) {
+        var s = Math.max(0, Math.floor(sec || 0));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return m === 0 ? r + '초' : m + '분 ' + String(r).padStart(2, '0') + '초';
+      }
+
+      function fmtShortTs(ts) {
+        var m = String(ts || '').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+        return m ? m[2] + '.' + m[3] + ' ' + m[4] + ':' + m[5] : (ts || '-');
+      }
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      function buildBalancedQuiz(pool, count) {
+        var target = Math.min(count, pool.length);
+        var byCat = {};
+        pool.forEach(function (q) {
+          if (!byCat[q.category]) byCat[q.category] = [];
+          byCat[q.category].push(q);
+        });
+        var cats = shuffle(Object.keys(byCat));
+        var perCat = Math.max(1, Math.floor(target / Math.max(1, cats.length)));
+        var chosen = [];
+        var used = {};
+        cats.forEach(function (c) {
+          shuffle(byCat[c]).slice(0, perCat).forEach(function (q) {
+            if (chosen.length < target && !used[q.id]) {
+              chosen.push(q); used[q.id] = true;
+            }
+          });
+        });
+        if (chosen.length < target) {
+          shuffle(pool).forEach(function (q) {
+            if (chosen.length < target && !used[q.id]) {
+              chosen.push(q); used[q.id] = true;
+            }
+          });
+        }
+        return shuffle(chosen).map(function (q) {
+          var opts = shuffle(q.options.map(function (text, idx) {
+            return { text: text, ok: idx === q.answerIndex };
+          }));
+          var ansIdx = opts.findIndex(function (o) { return o.ok; });
+          return {
+            id: q.id, category: q.category, termId: q.termId, prompt: q.prompt,
+            options: opts.map(function (o) { return o.text; }),
+            answerIndex: ansIdx >= 0 ? ansIdx : 0,
+            explanation: q.explanation,
+          };
+        });
+      }
+
+      function sortScores(list) {
+        return list.slice().sort(function (a, b) {
+          if (b.score !== a.score) return b.score - a.score;
+          if (a.durationSec !== b.durationSec) return a.durationSec - b.durationSec;
+          return String(a.timestamp).localeCompare(String(b.timestamp));
+        });
+      }
+
+      function dedupeBest(list) {
+        var seen = {};
+        return sortScores(list).filter(function (e) {
+          var key = e.className.trim() + '::' + e.name.trim() + '::' + e.role;
+          if (seen[key]) return false;
+          seen[key] = true;
+          return true;
+        });
+      }
+
+      function getFeedback(score, total) {
+        var r = total > 0 ? score / total : 0;
+        if (r === 1) return ['모든 핵심 개념을 정확히 연결했습니다', 'IB MYP의 철학부터 수업 설계와 평가 원칙까지 흔들림 없이 이해하고 있습니다.'];
+        if (r >= 0.8) return ['탐구의 뼈대가 탄탄하게 자리 잡았습니다', '대부분의 용어를 정확히 짚으셨습니다. 틀린 문항의 관련 용어만 한 번 더 확인해 보세요.'];
+        if (r >= 0.6) return ['좋은 출발입니다, 절반 이상을 익히셨어요', '해설을 읽고 교실 사례와 연결해 본 뒤 다시 한 번 도전해 보세요.'];
+        return ['처음이니 낯선 것이 당연합니다', '용어 정리에서 핵심 개념을 천천히 살펴본 뒤 다시 도전해 보세요.'];
+      }
+
+      function stopTimer() {
+        if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.timerId = setInterval(function () {
+          if (state.view === 'quiz' && state.quizPhase === 'active' && state.selectedOption === null) {
+            state.elapsedSec += 1;
+            var el = document.getElementById('quiz-timer');
+            if (el) el.textContent = fmtTimer(state.elapsedSec);
+          }
+        }, 1000);
+      }
+
+      /* ---------- Data Loading ---------- */
+      function initData() {
+        state.loading = true;
+        state.loadError = '';
+        render();
+
+        if (HAS_GAS) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              state.loading = false;
+              if (res && res.ok) {
+                state.terms = res.terms || [];
+                state.quizzes = res.quizzes || [];
+                state.leaderboard = res.leaderboard || [];
+                state.isSheetConnected = true;
+              } else {
+                state.loadError = (res && res.error) || '데이터를 불러오지 못했습니다.';
+              }
+              updateFooterNote();
+              render();
+            })
+            .withFailureHandler(function (err) {
+              state.loading = false;
+              state.loadError = 'Google 시트 연결 오류: ' + (err && err.message ? err.message : '권한을 확인해 주세요.');
+              render();
+            })
+            .getInitialData();
+        } else {
+          state.loading = false;
+          state.isSheetConnected = false;
+          state.terms = [];
+          state.quizzes = [];
+          state.leaderboard = loadLS('myp_local_scores', []);
+          state.loadError = '현재 브라우저에서 직접 열었습니다. Google Apps Script에 배포하면 연결된 시트의 24개 용어와 퀴즈, 순위표가 자동으로 불러와집니다.';
+          updateFooterNote();
+          render();
+        }
+      }
+
+      function refreshLeaderboard() {
+        if (!HAS_GAS) {
+          state.leaderboard = sortScores(loadLS('myp_local_scores', []));
+          render();
+          showToast('순위표를 새로고침했습니다.');
+          return;
+        }
+        state.lbRefreshing = true;
+        render();
+        google.script.run
+          .withSuccessHandler(function (res) {
+            state.lbRefreshing = false;
+            if (res && res.ok) {
+              state.leaderboard = res.leaderboard || [];
+              showToast('Google 시트 최신 순위표를 불러왔습니다.');
+            } else {
+              showToast((res && res.error) || '새로고침에 실패했습니다.');
+            }
+            render();
+          })
+          .withFailureHandler(function () {
+            state.lbRefreshing = false;
+            showToast('순위표를 불러오는 중 오류가 발생했습니다.');
+            render();
+          })
+          .getLeaderboard();
+      }
+
+      function submitScore() {
+        var score = state.answers.filter(function (a) { return a.isCorrect; }).length;
+        var total = state.answers.length || 10;
+        var className = state.playerClassPreset === '__custom__'
+          ? state.playerClassCustom.trim()
+          : state.playerClassPreset;
+        var payload = {
+          name: state.playerName.trim(),
+          className: className,
+          role: state.playerRole,
+          score: score,
+          total: total,
+          durationSec: state.elapsedSec,
+        };
+
+        state.saveState = 'saving';
+        state.saveMessage = '점수를 저장하고 있습니다...';
+        render();
+
+        if (HAS_GAS) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok) {
+                state.saveState = 'saved';
+                state.saveMessage = 'Google 시트에 점수가 저장되었습니다.';
+                state.leaderboard = res.leaderboard || state.leaderboard;
+                state.lastRecordId = res.record ? res.record.recordId : null;
+                state.lbClass = className;
+              } else {
+                state.saveState = 'error';
+                state.saveMessage = (res && res.error) || '저장에 실패했습니다.';
+              }
+              render();
+            })
+            .withFailureHandler(function (err) {
+              state.saveState = 'error';
+              state.saveMessage = '저장 중 오류: ' + (err && err.message ? err.message : '다시 시도해 주세요.');
+              render();
+            })
+            .submitQuizScore(payload);
+        } else {
+          var now = new Date();
+          var pad = function (n) { return String(n).padStart(2, '0'); };
+          var rec = {
+            recordId: 'L-' + Date.now(),
+            timestamp: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds()),
+            name: payload.name,
+            className: payload.className,
+            role: payload.role,
+            score: score,
+            total: total,
+            durationSec: state.elapsedSec,
+            accuracy: Math.round((score / total) * 100),
+          };
+          state.leaderboard = sortScores([rec].concat(state.leaderboard));
+          saveLS('myp_local_scores', state.leaderboard);
+          state.lastRecordId = rec.recordId;
+          state.lbClass = className;
+          state.saveState = 'saved';
+          state.saveMessage = '이 브라우저에 임시 저장되었습니다.';
+          render();
+        }
+      }
+
+      function updateFooterNote() {
+        var el = document.getElementById('footer-storage-note');
+        if (el) el.textContent = state.isSheetConnected ? '저장소: Google 시트 연결됨' : '저장소: 로컬 미리보기';
+      }
+
+      /* ---------- Navigation & Drawer ---------- */
+      function setView(view) {
+        if (state.view === 'quiz' && state.quizPhase === 'active' && view !== 'quiz') {
+          stopTimer();
+        }
+        state.view = view;
+        document.getElementById('mobile-menu').classList.add('hidden');
+        document.getElementById('mobile-menu-toggle').setAttribute('aria-expanded', 'false');
+        if (view === 'quiz' && state.quizPhase === 'active') startTimer();
+        if (view === 'leaderboard' && state.isSheetConnected && state.leaderboard.length === 0) {
+          refreshLeaderboard();
+          return;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openDrawer(termId) {
+        state.drawerTermId = termId;
+        state.drawerCompareAll = false;
+        renderDrawer();
+        document.getElementById('drawer-backdrop').classList.remove('hidden');
+        document.getElementById('term-drawer').classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        state.drawerTermId = null;
+        document.getElementById('drawer-backdrop').classList.add('hidden');
+        document.getElementById('term-drawer').classList.add('translate-x-full');
+        document.body.style.overflow = '';
+      }
+
+      function toggleStudied(termId) {
+        var idx = state.studied.indexOf(termId);
+        if (idx >= 0) {
+          state.studied.splice(idx, 1);
+        } else {
+          state.studied.push(termId);
+        }
+        saveLS('myp_studied', state.studied);
+        render();
+        if (state.drawerTermId) renderDrawer();
+      }
+
+      function getFilteredTerms() {
+        var q = state.search.trim().toLowerCase();
+        return state.terms.filter(function (t) {
+          if (state.category !== '전체' && t.category !== state.category) return false;
+          if (state.onlyUnstudied && state.studied.indexOf(t.id) >= 0) return false;
+          if (!q) return true;
+          return (
+            t.ko.toLowerCase().indexOf(q) >= 0 ||
+            t.en.toLowerCase().indexOf(q) >= 0 ||
+            t.oneLiner.toLowerCase().indexOf(q) >= 0 ||
+            t.explanations[state.audience].toLowerCase().indexOf(q) >= 0
+          );
+        });
+      }
+
+      /* ---------- Render Views ---------- */
+      function renderHeader() {
+        document.querySelectorAll('.nav-link').forEach(function (btn) {
+          var active = btn.getAttribute('data-nav') === state.view;
+          btn.classList.toggle('text-ink', active);
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('border-accent', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-muted', !active);
+        });
+        var cta = document.getElementById('header-cta');
+        if (state.view === 'quiz') {
+          cta.textContent = '용어 보기';
+          cta.setAttribute('data-nav', 'glossary');
+        } else {
+          cta.textContent = '퀴즈 시작';
+          cta.setAttribute('data-nav', 'quiz');
+        }
+      }
+
+      function renderGlossary() {
+        var filtered = getFilteredTerms();
+        var studiedCount = state.terms.filter(function (t) { return state.studied.indexOf(t.id) >= 0; }).length;
+        var totalCount = state.terms.length || 24;
+        var pct = Math.round((studiedCount / totalCount) * 100);
+
+        var hero = ''
+          + '<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch pb-10 border-b border-rule">'
+          + '  <div class="lg:col-span-7 flex flex-col justify-center">'
+          + '    <p class="text-xs sm:text-sm text-muted mb-4">관심학교·인증학교 공동 연구 자료 · 좋은 수업이 곧 IB</p>'
+          + '    <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.28] tracking-tight text-ink mb-5">익숙한 좋은 수업의 언어로<br class="hidden sm:inline" /> 만나는 IB MYP</h1>'
+          + '    <p class="text-base text-body leading-relaxed max-w-xl mb-7">학생·학부모·교원 각자의 눈높이로 핵심 용어를 먼저 살펴보세요. 학습을 마친 뒤 10문항 퀴즈를 풀면 점수가 Google 시트에 저장되고 반 전체 순위표를 바로 확인할 수 있습니다.</p>'
+          + '    <div class="no-print flex flex-wrap items-center gap-4">'
+          + '      <button type="button" data-nav="quiz" class="px-5 py-3 text-sm font-semibold text-white bg-accent hover:bg-accentHover rounded-md transition-colors whitespace-nowrap">10문항 퀴즈 풀기</button>'
+          + '      <a href="#glossary-catalog" class="px-4 py-3 text-sm font-medium text-ink hover:text-accent transition-colors whitespace-nowrap">용어 먼저 공부하기 &darr;</a>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="lg:col-span-5 bg-white border border-rule rounded-lg p-6 flex flex-col justify-center items-center">'
+          +      renderMypSvg()
+          + '    <p class="text-xs text-muted text-center mt-3">영역을 클릭하면 해당 용어만 모아 볼 수 있습니다</p>'
+          + '  </div>'
+          + '</section>';
+
+        var facts = ''
+          + '<section class="grid grid-cols-2 lg:grid-cols-4 gap-6 py-6 border-b border-rule text-sm">'
+          + '  <div><p class="text-xs text-muted mb-1">수록 용어</p><p class="font-semibold text-ink tabular-nums">' + esc(state.terms.length) + '개 핵심 개념 · 5개 영역</p></div>'
+          + '  <div><p class="text-xs text-muted mb-1">눈높이 전환</p><p class="font-semibold text-ink">학생 · 학부모 · 교원</p></div>'
+          + '  <div><p class="text-xs text-muted mb-1">확인 퀴즈</p><p class="font-semibold text-ink tabular-nums">10문항 · 점수 및 풀이 시간</p></div>'
+          + '  <div><p class="text-xs text-muted mb-1">저장 상태</p><p class="font-semibold text-ink">' + (state.isSheetConnected ? 'Google 시트 연동됨' : '로컬 미리보기') + '</p></div>'
+          + '</section>';
+
+        if (state.loading) {
+          return hero + facts + '<div class="py-20 text-center text-sm text-muted">Google 시트에서 용어와 퀴즈를 불러오고 있습니다...</div>';
+        }
+
+        var errorBanner = state.loadError
+          ? '<div class="mt-8 p-5 bg-white border border-rule rounded-lg text-sm text-body">' + esc(state.loadError) + '</div>'
+          : '';
+
+        var audButtons = Object.keys(AUDIENCES).map(function (k) {
+          var active = state.audience === k;
+          return '<button type="button" data-audience="' + k + '" class="px-4 py-2 text-sm font-medium rounded transition-colors whitespace-nowrap '
+            + (active ? 'bg-accent text-white' : 'text-body hover:text-ink') + '">' + AUDIENCES[k].label + '</button>';
+        }).join('');
+
+        var catButtons = ['전체'].concat(CATEGORIES.map(function (c) { return c.id; })).map(function (cat) {
+          var active = state.category === cat;
+          var label = cat === '전체' ? '전체 (' + state.terms.length + ')' : cat;
+          return '<button type="button" data-cat="' + esc(cat) + '" class="pb-2.5 text-sm border-b-2 transition-colors whitespace-nowrap '
+            + (active ? 'border-accent text-ink font-semibold' : 'border-transparent text-muted hover:text-ink') + '">' + esc(label) + '</button>';
+        }).join('');
+
+        var toolbar = ''
+          + '<section id="glossary-catalog" class="no-print pt-10 space-y-6">'
+          + '  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">'
+          + '    <div class="inline-flex p-1 bg-subtle border border-rule rounded-md self-start" role="group" aria-label="설명 눈높이 선택">' + audButtons + '</div>'
+          + '    <div class="flex flex-wrap items-center gap-3">'
+          + '      <div class="relative flex-1 sm:flex-initial sm:w-72">'
+          + '        <input id="search-input" type="search" value="' + esc(state.search) + '" placeholder="용어·영문·약어 검색 (예: SOI, ATL)" class="w-full h-11 pl-3.5 pr-9 text-sm bg-white border border-rule rounded-md text-ink placeholder:text-muted/70" />'
+          + '      </div>'
+          + '      <div class="inline-flex p-1 bg-subtle border border-rule rounded-md">'
+          + '        <button type="button" data-layout="card" class="px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap ' + (state.layout === 'card' ? 'bg-white text-ink font-semibold' : 'text-muted') + '">카드</button>'
+          + '        <button type="button" data-layout="list" class="px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap ' + (state.layout === 'list' ? 'bg-white text-ink font-semibold' : 'text-muted') + '">목록표</button>'
+          + '      </div>'
+          + '      <button type="button" id="toggle-unstudied" class="h-11 px-3.5 text-xs font-medium border rounded-md whitespace-nowrap transition-colors ' + (state.onlyUnstudied ? 'border-accent bg-accentSoft text-accent font-semibold' : 'border-rule bg-white text-body hover:text-ink') + '">미학습만</button>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="flex items-center gap-6 overflow-x-auto border-b border-rule">' + catButtons + '</div>'
+          + '  <div class="flex items-center justify-between gap-4 text-xs text-muted">'
+          + '    <span class="tabular-nums">표시 중 <strong id="glossary-count" class="text-ink">' + filtered.length + '</strong>개 · ' + AUDIENCES[state.audience].label + ' 설명 보기</span>'
+          + '    <div class="flex items-center gap-3">'
+          + '      <span class="tabular-nums">학습 완료 <strong class="text-ink">' + studiedCount + '</strong> / ' + state.terms.length + ' (' + pct + '%)</span>'
+          + '      <div class="w-28 h-1.5 bg-subtle rounded-full overflow-hidden hidden sm:block"><div class="h-full bg-accent transition-all" style="width:' + pct + '%"></div></div>'
+          + '    </div>'
+          + '  </div>'
+          + '</section>';
+
+        var catalogHtml = '';
+        if (filtered.length === 0) {
+          catalogHtml = '<div class="mt-8 py-16 text-center bg-white border border-rule rounded-lg">'
+            + '<p class="text-sm text-body mb-3">조건에 맞는 용어가 없습니다.</p>'
+            + '<button type="button" id="reset-filters" class="px-4 py-2 text-xs font-semibold text-accent border border-accent rounded-md">필터 초기화</button>'
+            + '</div>';
+        } else if (state.layout === 'card') {
+          catalogHtml = '<section class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">'
+            + filtered.map(function (t) {
+                var done = state.studied.indexOf(t.id) >= 0;
+                return '<article class="print-avoid bg-white border border-rule hover:border-accent/60 rounded-lg p-6 flex flex-col justify-between transition-colors">'
+                  + '  <div class="cursor-pointer" data-open-term="' + esc(t.id) + '">'
+                  + '    <div class="flex items-center justify-between gap-2 text-xs text-muted mb-3">'
+                  + '      <span class="tabular-nums">' + esc(t.index) + ' · ' + esc(t.category) + '</span>'
+                  +        (done ? '<span class="text-[#166534] font-semibold">학습 완료</span>' : '')
+                  + '    </div>'
+                  + '    <h2 class="font-serif text-xl font-bold text-ink leading-snug">' + esc(t.ko) + '</h2>'
+                  + '    <p class="text-xs text-muted mt-1 mb-4">' + esc(t.en) + '</p>'
+                  + '    <p class="text-sm font-medium text-ink leading-relaxed mb-3">' + esc(t.oneLiner) + '</p>'
+                  + '    <p class="text-sm text-body leading-relaxed line-clamp-3">' + esc(t.explanations[state.audience]) + '</p>'
+                  + '  </div>'
+                  + '  <div class="no-print mt-5 pt-4 border-t border-rule flex items-center justify-between gap-3">'
+                  + '    <button type="button" data-open-term="' + esc(t.id) + '" class="text-xs font-semibold text-accent hover:text-accentHover py-1 whitespace-nowrap">자세히 보기 &rarr;</button>'
+                  + '    <button type="button" data-toggle-study="' + esc(t.id) + '" class="text-xs font-medium py-1 whitespace-nowrap ' + (done ? 'text-[#166534]' : 'text-muted hover:text-ink') + '">' + (done ? '완료 해제' : '학습 완료 표시') + '</button>'
+                  + '  </div>'
+                  + '</article>';
+              }).join('')
+            + '</section>';
+        } else {
+          catalogHtml = '<section class="mt-6 bg-white border border-rule rounded-lg overflow-x-auto">'
+            + '<table class="w-full text-left border-collapse text-sm">'
+            + '  <thead><tr class="border-b border-rule text-xs text-muted bg-canvas">'
+            + '    <th class="py-3 px-4 font-medium w-14">번호</th>'
+            + '    <th class="py-3 px-4 font-medium w-56">용어</th>'
+            + '    <th class="py-3 px-4 font-medium w-36">영역</th>'
+            + '    <th class="py-3 px-4 font-medium">한 줄 핵심</th>'
+            + '    <th class="no-print py-3 px-4 font-medium w-28 text-right">상태</th>'
+            + '  </tr></thead><tbody>'
+            + filtered.map(function (t) {
+                var done = state.studied.indexOf(t.id) >= 0;
+                return '<tr class="border-b border-rule last:border-b-0 hover:bg-canvas/70 cursor-pointer" data-open-term="' + esc(t.id) + '">'
+                  + '<td class="py-4 px-4 text-xs text-muted font-mono tabular-nums align-top">' + esc(t.index) + '</td>'
+                  + '<td class="py-4 px-4 align-top"><div class="font-semibold text-ink">' + esc(t.ko) + '</div><div class="text-xs text-muted mt-0.5">' + esc(t.en) + '</div></td>'
+                  + '<td class="py-4 px-4 text-xs text-muted align-top whitespace-nowrap">' + esc(t.category) + '</td>'
+                  + '<td class="py-4 px-4 text-body leading-relaxed align-top">' + esc(t.oneLiner) + '</td>'
+                  + '<td class="no-print py-4 px-4 text-right align-top"><button type="button" data-toggle-study="' + esc(t.id) + '" class="text-xs font-medium whitespace-nowrap ' + (done ? 'text-[#166534] font-semibold' : 'text-muted hover:text-ink') + '">' + (done ? '완료' : '체크') + '</button></td>'
+                  + '</tr>';
+              }).join('')
+            + '</tbody></table></section>';
+        }
+
+        var bottomCta = ''
+          + '<section class="no-print mt-14 pt-10 border-t border-rule flex flex-col md:flex-row md:items-center md:justify-between gap-6">'
+          + '  <div>'
+          + '    <p class="text-xs text-muted mb-2">학습 마무리</p>'
+          + '    <h2 class="font-serif text-2xl font-bold text-ink">용어를 살펴보셨다면 10문항으로 점검해 보세요</h2>'
+          + '    <p class="text-sm text-body mt-2">5개 영역에서 골고루 출제되며, 점수와 풀이 시간이 반 전체 순위표에 기록됩니다.</p>'
+          + '  </div>'
+          + '  <button type="button" data-nav="quiz" class="px-6 py-3 text-sm font-semibold text-white bg-accent hover:bg-accentHover rounded-md transition-colors whitespace-nowrap self-start md:self-center">10문항 퀴즈 시작</button>'
+          + '</section>';
+
+        return hero + facts + errorBanner + toolbar + '<div id="glossary-list">' + catalogHtml + '</div>' + bottomCta;
+      }
+
+      function renderMypSvg() {
+        var rings = [
+          { r: 108, cat: '실천과 성장 여정', label: '05 실천·여정', y: 24, fill: '#F3F5F9' },
+          { r: 88, cat: '성장을 돕는 평가', label: '04 평가 A–D', y: 44, fill: '#E9EEF6' },
+          { r: 68, cat: '배우는 힘과 방법', label: '03 ATL · ATT', y: 64, fill: '#DDE5F2' },
+          { r: 48, cat: '수업 설계의 뼈대', label: '02 개념·맥락', y: 84, fill: '#CBD8EC' },
+          { r: 28, cat: '철학과 학습자', label: '학습자', y: 120, fill: '#1B3B6F' },
+        ];
+        return '<svg viewBox="0 0 240 240" class="w-56 h-56" role="img" aria-label="IB MYP 5개 영역 구조도">'
+          + rings.map(function (rg) {
+              var active = state.category === rg.cat;
+              var isCenter = rg.r === 28;
+              return '<g class="cursor-pointer" data-cat="' + esc(rg.cat) + '">'
+                + '<circle cx="120" cy="120" r="' + rg.r + '" fill="' + rg.fill + '" stroke="' + (active ? '#1B3B6F' : '#B9C5D6') + '" stroke-width="' + (active ? '2.5' : '1') + '" />'
+                + '<text x="120" y="' + rg.y + '" text-anchor="middle" dominant-baseline="middle" font-size="' + (isCenter ? '10' : '9.5') + '" font-weight="' + (active || isCenter ? '700' : '500') + '" fill="' + (isCenter ? '#FFFFFF' : '#1B3B6F') + '">' + rg.label + '</text>'
+                + '</g>';
+            }).join('')
+          + '</svg>';
+      }
+
+      function renderDrawer() {
+        var drawer = document.getElementById('term-drawer');
+        if (!state.drawerTermId) return;
+        var idx = state.terms.findIndex(function (t) { return t.id === state.drawerTermId; });
+        var t = state.terms[idx];
+        if (!t) return;
+        var done = state.studied.indexOf(t.id) >= 0;
+        var prev = idx > 0 ? state.terms[idx - 1] : null;
+        var next = idx < state.terms.length - 1 ? state.terms[idx + 1] : null;
+
+        var expHtml = '';
+        if (state.drawerCompareAll) {
+          expHtml = ['student', 'parent', 'teacher'].map(function (k) {
+            return '<div class="py-4 border-t border-rule first:border-t-0 first:pt-0">'
+              + '<p class="text-xs font-semibold text-accent mb-1.5">' + AUDIENCES[k].label + '</p>'
+              + '<p class="text-[15px] text-body leading-[1.75]">' + esc(t.explanations[k]) + '</p>'
+              + '</div>';
+          }).join('');
+        } else {
+          expHtml = '<p class="text-[15px] text-body leading-[1.8]">' + esc(t.explanations[state.audience]) + '</p>';
+        }
+
+        var relatedHtml = (t.relatedIds || []).map(function (rid) {
+          var rt = state.terms.find(function (x) { return x.id === rid; });
+          if (!rt) return '';
+          return '<button type="button" data-open-term="' + esc(rt.id) + '" class="text-sm text-accent hover:underline underline-offset-4 whitespace-nowrap">' + esc(rt.ko) + '</button>';
+        }).filter(Boolean).join('<span class="text-rule" aria-hidden="true">/</span>');
+
+        drawer.innerHTML = ''
+          + '<div class="sticky top-0 bg-white/95 backdrop-blur border-b border-rule px-6 sm:px-8 h-16 flex items-center justify-between gap-4">'
+          + '  <span class="text-xs text-muted tabular-nums">' + esc(t.index) + ' · ' + esc(t.category) + '</span>'
+          + '  <div class="flex items-center gap-3">'
+          + '    <button type="button" data-toggle-study="' + esc(t.id) + '" class="px-3 py-1.5 text-xs font-semibold rounded border whitespace-nowrap ' + (done ? 'border-[#166534] text-[#166534] bg-[#F0FDF4]' : 'border-rule text-body hover:text-ink') + '">' + (done ? '학습 완료됨' : '학습 완료 표시') + '</button>'
+          + '    <button type="button" id="close-drawer" class="p-2 text-muted hover:text-ink" aria-label="닫기">&#10005;</button>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="px-6 sm:px-8 py-8 space-y-7">'
+          + '  <div>'
+          + '    <h2 class="font-serif text-3xl font-bold text-ink leading-tight">' + esc(t.ko) + '</h2>'
+          + '    <p class="text-sm text-muted mt-1.5">' + esc(t.en) + '</p>'
+          + '    <p class="text-base font-medium text-ink leading-relaxed mt-5">' + esc(t.oneLiner) + '</p>'
+          + '  </div>'
+          + '  <div class="pt-6 border-t border-rule">'
+          + '    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">'
+          + '      <div class="inline-flex p-1 bg-subtle border border-rule rounded-md">'
+          +          ['student', 'parent', 'teacher'].map(function (k) {
+                      var active = !state.drawerCompareAll && state.audience === k;
+                      return '<button type="button" data-drawer-aud="' + k + '" class="px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap ' + (active ? 'bg-accent text-white' : 'text-body') + '">' + AUDIENCES[k].label + '</button>';
+                    }).join('')
+          + '      </div>'
+          + '      <button type="button" id="toggle-compare" class="text-xs font-medium text-accent hover:underline underline-offset-4 whitespace-nowrap">' + (state.drawerCompareAll ? '한 관점씩 보기' : '세 관점 한눈에 비교') + '</button>'
+          + '    </div>'
+          +      expHtml
+          + '  </div>'
+          + '  <div class="p-5 bg-canvas border border-rule rounded-lg">'
+          + '    <p class="text-xs font-semibold text-ink mb-2">우리 교실의 출발점</p>'
+          + '    <p class="text-sm text-body leading-relaxed">' + esc(t.goodLessonBridge) + '</p>'
+          + '  </div>'
+          + '  <div class="space-y-2">'
+          + '    <p class="text-xs text-muted">교실 실천 사례 · ' + esc(t.caseStage) + '</p>'
+          + '    <p class="text-sm text-body leading-relaxed">' + esc(t.classroomExample) + '</p>'
+          + '  </div>'
+          + '  <div class="py-5 border-y border-rule space-y-2">'
+          + '    <p class="text-xs font-semibold text-ink">퀴즈 핵심 포인트</p>'
+          + '    <p class="text-sm text-body leading-relaxed">' + esc(t.checkPoint) + '</p>'
+          + '  </div>'
+          + '  <div class="space-y-1.5">'
+          + '    <p class="text-xs text-muted">함께 나누는 질문</p>'
+          + '    <p class="font-serif text-base text-ink leading-relaxed">“' + esc(t.conversationPrompt) + '”</p>'
+          + '  </div>'
+          +    (relatedHtml ? '<div class="pt-4 border-t border-rule"><p class="text-xs text-muted mb-2">연결된 용어</p><div class="flex flex-wrap items-center gap-3">' + relatedHtml + '</div></div>' : '')
+          + '  <div class="pt-6 border-t border-rule flex items-center justify-between gap-4 text-sm">'
+          +      (prev ? '<button type="button" data-open-term="' + esc(prev.id) + '" class="text-body hover:text-ink">&larr; ' + esc(prev.ko) + '</button>' : '<span></span>')
+          +      (next ? '<button type="button" data-open-term="' + esc(next.id) + '" class="text-body hover:text-ink text-right">' + esc(next.ko) + ' &rarr;</button>' : '<span></span>')
+          + '  </div>'
+          + '</div>';
+      }
+
+      function renderQuiz() {
+        if (state.quizPhase === 'lobby') {
+          var studiedCount = state.terms.filter(function (t) { return state.studied.indexOf(t.id) >= 0; }).length;
+          return '<section class="max-w-2xl mx-auto bg-white border border-rule rounded-lg p-6 sm:p-10">'
+            + '<p class="text-xs text-muted mb-2">학습 확인 · ' + (state.isSheetConnected ? 'Google 시트 자동 저장' : '로컬 임시 저장') + '</p>'
+            + '<h1 class="font-serif text-3xl font-bold text-ink mb-3">IB MYP 10문항 퀴즈</h1>'
+            + '<p class="text-sm text-body leading-relaxed mb-6">5개 영역에서 균형 있게 뽑은 10문항이 무작위로 출제됩니다. 정답 수 우선, 동점일 경우 풀이 시간이 짧은 순으로 반 전체 순위표에 반영되며 해설을 읽는 동안에는 시간이 멈춥니다.</p>'
+            + '<div class="p-4 bg-canvas border border-rule rounded-md flex items-center justify-between gap-4 text-xs text-body mb-7">'
+            + '  <span class="tabular-nums">현재 학습 완료 용어: <strong class="text-ink">' + studiedCount + ' / ' + state.terms.length + '</strong></span>'
+            + '  <button type="button" data-nav="glossary" class="text-accent font-semibold hover:underline whitespace-nowrap">용어 먼저 복습</button>'
+            + '</div>'
+            + '<form id="quiz-start-form" class="space-y-5">'
+            + '  <div>'
+            + '    <label class="block text-xs font-semibold text-ink mb-2">참여자 구분</label>'
+            + '    <div class="grid grid-cols-3 gap-2">'
+            +        ['학생', '학부모', '교원'].map(function (r) {
+                      var active = state.playerRole === r;
+                      return '<button type="button" data-role="' + r + '" class="h-11 text-sm font-medium rounded-md border transition-colors ' + (active ? 'border-accent bg-accent text-white' : 'border-rule bg-white text-body hover:text-ink') + '">' + r + '</button>';
+                    }).join('')
+            + '    </div>'
+            + '  </div>'
+            + '  <div>'
+            + '    <label for="class-select" class="block text-xs font-semibold text-ink mb-2">반 / 소속</label>'
+            + '    <select id="class-select" class="w-full h-11 px-3 text-sm bg-white border border-rule rounded-md text-ink">'
+            +        PRESET_CLASSES.map(function (c) {
+                      return '<option value="' + esc(c) + '"' + (state.playerClassPreset === c ? ' selected' : '') + '>' + esc(c) + '</option>';
+                    }).join('')
+            + '      <option value="__custom__"' + (state.playerClassPreset === '__custom__' ? ' selected' : '') + '>직접 입력</option>'
+            + '    </select>'
+            +      (state.playerClassPreset === '__custom__'
+                    ? '<input id="class-custom" type="text" maxlength="20" value="' + esc(state.playerClassCustom) + '" placeholder="예: 2학년 4반 또는 ○○중학교" class="mt-2 w-full h-11 px-3 text-sm bg-white border border-rule rounded-md text-ink" required />'
+                    : '')
+            + '  </div>'
+            + '  <div>'
+            + '    <label for="player-name" class="block text-xs font-semibold text-ink mb-2">이름</label>'
+            + '    <input id="player-name" type="text" maxlength="20" value="' + esc(state.playerName) + '" placeholder="예: 김하늘" class="w-full h-11 px-3 text-sm bg-white border border-rule rounded-md text-ink" required />'
+            + '  </div>'
+            + '  <button type="submit" ' + (state.quizzes.length === 0 ? 'disabled' : '') + ' class="w-full h-12 text-sm font-semibold text-white bg-accent hover:bg-accentHover disabled:opacity-40 rounded-md transition-colors mt-2">10문항 퀴즈 시작</button>'
+            + '</form>'
+            + '</section>';
+        }
+
+        if (state.quizPhase === 'active') {
+          var q = state.quizItems[state.quizIndex];
+          var total = state.quizItems.length;
+          var answered = state.selectedOption !== null;
+          var isCorrect = answered && state.selectedOption === q.answerIndex;
+          var progressPct = Math.round(((state.quizIndex + (answered ? 1 : 0)) / total) * 100);
+          var relatedTerm = state.terms.find(function (t) { return t.id === q.termId; });
+
+          return '<section class="max-w-3xl mx-auto bg-white border border-rule rounded-lg p-6 sm:p-10">'
+            + '<div class="flex items-center justify-between gap-4 text-xs text-muted mb-3">'
+            + '  <span class="font-mono tabular-nums font-medium text-ink">문항 ' + String(state.quizIndex + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0') + '</span>'
+            + '  <span>' + esc(q.category) + '</span>'
+            + '  <span class="font-mono tabular-nums"><span id="quiz-timer">' + fmtTimer(state.elapsedSec) + '</span>' + (answered ? ' · 일시정지' : '') + '</span>'
+            + '</div>'
+            + '<div class="w-full h-1 bg-subtle rounded-full overflow-hidden mb-8"><div class="h-full bg-accent transition-all" style="width:' + progressPct + '%"></div></div>'
+            + '<h2 class="font-serif text-xl sm:text-2xl font-bold text-ink leading-relaxed mb-7">' + esc(q.prompt) + '</h2>'
+            + '<div class="space-y-3">'
+            + q.options.map(function (opt, i) {
+                var cls = 'border-rule bg-white text-ink hover:border-accent';
+                var tag = '';
+                if (answered) {
+                  if (i === q.answerIndex) {
+                    cls = 'border-[#166534] bg-[#F0FDF4] text-ink font-medium';
+                    tag = '<span class="text-xs font-semibold text-[#166534] ml-auto shrink-0">정답</span>';
+                  } else if (i === state.selectedOption) {
+                    cls = 'border-[#991B1B] bg-[#FEF2F2] text-ink';
+                    tag = '<span class="text-xs font-semibold text-[#991B1B] ml-auto shrink-0">선택</span>';
+                  } else {
+                    cls = 'border-rule bg-canvas/50 text-muted';
+                  }
+                }
+                return '<button type="button" data-answer="' + i + '" ' + (answered ? 'disabled' : '') + ' class="w-full min-h-[54px] px-4 py-3.5 text-left text-sm sm:text-[15px] leading-relaxed border rounded-md flex items-start gap-3.5 transition-colors ' + cls + '">'
+                  + '<span class="font-mono text-xs font-medium mt-0.5 shrink-0">' + (i + 1) + '.</span>'
+                  + '<span class="flex-1">' + esc(opt) + '</span>'
+                  + tag
+                  + '</button>';
+              }).join('')
+            + '</div>'
+            + (answered
+                ? '<div class="mt-7 p-5 bg-canvas border border-rule rounded-md space-y-3">'
+                  + '<p class="text-sm font-semibold ' + (isCorrect ? 'text-[#166534]' : 'text-[#991B1B]') + '">' + (isCorrect ? '정답입니다' : '다시 확인해 보세요') + '</p>'
+                  + '<p class="text-sm text-body leading-relaxed">' + esc(q.explanation) + '</p>'
+                  + (relatedTerm ? '<p class="text-xs text-muted">관련 용어: <button type="button" data-open-term="' + esc(relatedTerm.id) + '" class="text-accent font-semibold hover:underline">' + esc(relatedTerm.ko) + ' (' + esc(relatedTerm.en) + ')</button></p>' : '')
+                  + '</div>'
+                  + '<div class="mt-6 flex justify-end">'
+                  + '  <button type="button" id="quiz-next" class="px-6 py-3 text-sm font-semibold text-white bg-accent hover:bg-accentHover rounded-md whitespace-nowrap">' + (state.quizIndex + 1 === total ? '결과 확인 및 점수 저장' : '다음 문항 &rarr;') + '</button>'
+                  + '</div>'
+                : '<p class="mt-6 text-xs text-muted">보기를 클릭하거나 숫자 키 1–4를 눌러 답을 선택하세요.</p>')
+            + '</section>';
+        }
+
+        // Result phase
+        var score = state.answers.filter(function (a) { return a.isCorrect; }).length;
+        var total = state.answers.length || 10;
+        var acc = Math.round((score / total) * 100);
+        var fb = getFeedback(score, total);
+        var className = state.playerClassPreset === '__custom__' ? state.playerClassCustom.trim() : state.playerClassPreset;
+        var reviewList = state.reviewOnlyWrong ? state.answers.filter(function (a) { return !a.isCorrect; }) : state.answers;
+
+        return '<section class="max-w-3xl mx-auto space-y-8">'
+          + '<div class="bg-white border border-rule rounded-lg p-6 sm:p-10">'
+          + '  <p class="text-xs text-muted mb-2">' + esc(className) + ' · ' + esc(state.playerName) + ' (' + esc(state.playerRole) + ')</p>'
+          + '  <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-2">' + esc(fb[0]) + '</h1>'
+          + '  <p class="text-sm text-body leading-relaxed mb-8">' + esc(fb[1]) + '</p>'
+          + '  <div class="grid grid-cols-3 gap-4 py-6 border-y border-rule text-center sm:text-left">'
+          + '    <div><p class="text-xs text-muted mb-1">점수</p><p class="font-serif text-3xl font-bold text-ink tabular-nums">' + score + ' <span class="text-base font-sans font-normal text-muted">/ ' + total + '</span></p></div>'
+          + '    <div><p class="text-xs text-muted mb-1">정답률</p><p class="font-serif text-3xl font-bold text-ink tabular-nums">' + acc + '%</p></div>'
+          + '    <div><p class="text-xs text-muted mb-1">풀이 시간</p><p class="font-serif text-3xl font-bold text-ink tabular-nums">' + fmtDurationKo(state.elapsedSec) + '</p></div>'
+          + '  </div>'
+          + '  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs">'
+          + '    <span class="' + (state.saveState === 'error' ? 'text-[#991B1B] font-semibold' : state.saveState === 'saved' ? 'text-[#166534] font-semibold' : 'text-muted') + '">' + esc(state.saveMessage) + '</span>'
+          +      (state.saveState === 'error' ? '<button type="button" id="retry-save" class="text-accent font-semibold hover:underline">다시 저장</button>' : '')
+          + '  </div>'
+          + '  <div class="mt-7 flex flex-wrap items-center gap-3">'
+          + '    <button type="button" data-nav="leaderboard" class="px-5 py-3 text-sm font-semibold text-white bg-accent hover:bg-accentHover rounded-md whitespace-nowrap">반 순위표 보기</button>'
+          + '    <button type="button" id="quiz-retry" class="px-5 py-3 text-sm font-medium text-ink border border-rule hover:border-accent rounded-md whitespace-nowrap">새 10문항 다시 풀기</button>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="bg-white border border-rule rounded-lg p-6 sm:p-8">'
+          + '  <div class="flex items-center justify-between gap-4 pb-4 border-b border-rule mb-2">'
+          + '    <h2 class="font-serif text-xl font-bold text-ink">문항별 해설</h2>'
+          + '    <div class="inline-flex p-1 bg-subtle border border-rule rounded-md text-xs">'
+          + '      <button type="button" data-review-filter="all" class="px-3 py-1 rounded ' + (!state.reviewOnlyWrong ? 'bg-white text-ink font-semibold' : 'text-muted') + '">전체</button>'
+          + '      <button type="button" data-review-filter="wrong" class="px-3 py-1 rounded ' + (state.reviewOnlyWrong ? 'bg-white text-ink font-semibold' : 'text-muted') + '">오답만 (' + (total - score) + ')</button>'
+          + '    </div>'
+          + '  </div>'
+          + (reviewList.length === 0
+              ? '<p class="py-8 text-center text-sm text-muted">틀린 문항이 없습니다.</p>'
+              : reviewList.map(function (a, i) {
+                  var rt = state.terms.find(function (x) { return x.id === a.question.termId; });
+                  return '<div class="py-5 border-b border-rule last:border-b-0 space-y-2">'
+                    + '<div class="flex items-center justify-between gap-3 text-xs">'
+                    + '  <span class="text-muted tabular-nums">문항 ' + (i + 1) + ' · ' + esc(a.question.category) + '</span>'
+                    + '  <span class="font-semibold ' + (a.isCorrect ? 'text-[#166534]' : 'text-[#991B1B]') + '">' + (a.isCorrect ? '정답' : '오답') + '</span>'
+                    + '</div>'
+                    + '<p class="text-sm font-semibold text-ink leading-relaxed">' + esc(a.question.prompt) + '</p>'
+                    + (!a.isCorrect ? '<p class="text-xs text-[#991B1B]">내 선택: ' + esc(a.question.options[a.selectedOption]) + '</p>' : '')
+                    + '<p class="text-xs text-[#166534]">정답: ' + esc(a.question.options[a.question.answerIndex]) + '</p>'
+                    + '<p class="text-xs text-body leading-relaxed pt-1">' + esc(a.question.explanation) + '</p>'
+                    + (rt ? '<button type="button" data-open-term="' + esc(rt.id) + '" class="text-xs font-semibold text-accent hover:underline">관련 용어 보기: ' + esc(rt.ko) + '</button>' : '')
+                    + '</div>';
+                }).join(''))
+          + '</div>'
+          + '</section>';
+      }
+
+      function renderLeaderboard() {
+        var classes = ['전체'];
+        state.leaderboard.forEach(function (e) {
+          if (classes.indexOf(e.className) < 0) classes.push(e.className);
+        });
+        var rows = state.leaderboard.filter(function (e) {
+          if (state.lbClass !== '전체' && e.className !== state.lbClass) return false;
+          if (state.lbRole !== '전체' && e.role !== state.lbRole) return false;
+          return true;
+        });
+        rows = state.lbBestOnly ? dedupeBest(rows) : sortScores(rows);
+
+        var count = rows.length;
+        var avgScore = count ? (rows.reduce(function (s, r) { return s + r.score; }, 0) / count).toFixed(1) : '0.0';
+        var avgSec = count ? Math.round(rows.reduce(function (s, r) { return s + r.durationSec; }, 0) / count) : 0;
+
+        var top3Html = '';
+        if (count >= 3) {
+          top3Html = '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">'
+            + rows.slice(0, 3).map(function (r, i) {
+                return '<div class="bg-white border ' + (i === 0 ? 'border-accent' : 'border-rule') + ' rounded-lg p-5">'
+                  + '<div class="flex items-baseline justify-between mb-3">'
+                  + '  <span class="font-serif text-2xl font-bold tabular-nums ' + (i === 0 ? 'text-accent' : 'text-muted') + '">0' + (i + 1) + '</span>'
+                  + '  <span class="font-mono text-sm font-semibold text-ink tabular-nums">' + r.score + ' / ' + r.total + ' · ' + fmtTimer(r.durationSec) + '</span>'
+                  + '</div>'
+                  + '<p class="text-base font-bold text-ink">' + esc(r.name) + '</p>'
+                  + '<p class="text-xs text-muted mt-1">' + esc(r.className) + ' · ' + esc(r.role) + '</p>'
+                  + '</div>';
+              }).join('')
+            + '</div>';
+        }
+
+        return '<section class="space-y-6">'
+          + '<div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 border-b border-rule">'
+          + '  <div>'
+          + '    <p class="text-xs text-muted mb-2">점수 우선 · 동점 시 풀이 시간 짧은 순</p>'
+          + '    <h1 class="font-serif text-3xl font-bold text-ink">반 전체 순위표</h1>'
+          + '  </div>'
+          + '  <button type="button" id="lb-refresh" class="px-4 py-2.5 text-xs font-semibold text-ink bg-white border border-rule hover:border-accent rounded-md whitespace-nowrap self-start sm:self-auto">' + (state.lbRefreshing ? '불러오는 중...' : '새로고침') + '</button>'
+          + '</div>'
+          + '<div class="flex flex-wrap items-center justify-between gap-4">'
+          + '  <div class="flex flex-wrap items-center gap-3">'
+          + '    <select id="lb-class-select" aria-label="반 선택" class="h-10 px-3 text-sm bg-white border border-rule rounded-md text-ink">'
+          +        classes.map(function (c) { return '<option value="' + esc(c) + '"' + (state.lbClass === c ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('')
+          + '    </select>'
+          + '    <div class="inline-flex p-1 bg-subtle border border-rule rounded-md text-xs">'
+          +        ['전체', '학생', '학부모', '교원'].map(function (r) {
+                    return '<button type="button" data-lb-role="' + r + '" class="px-3 py-1.5 rounded whitespace-nowrap ' + (state.lbRole === r ? 'bg-white text-ink font-semibold' : 'text-muted') + '">' + r + '</button>';
+                  }).join('')
+          + '    </div>'
+          + '  </div>'
+          + '  <button type="button" id="lb-toggle-best" class="h-10 px-3.5 text-xs font-medium border rounded-md whitespace-nowrap ' + (state.lbBestOnly ? 'border-accent bg-accentSoft text-accent font-semibold' : 'border-rule bg-white text-body') + '">' + (state.lbBestOnly ? '최고 기록만 보기 (1인 1기록)' : '전체 기록 보기') + '</button>'
+          + '</div>'
+          + '<div class="grid grid-cols-3 gap-4 py-5 border-y border-rule text-sm">'
+          + '  <div><p class="text-xs text-muted mb-1">표시 인원</p><p class="font-semibold text-ink tabular-nums">' + count + '명</p></div>'
+          + '  <div><p class="text-xs text-muted mb-1">평균 점수</p><p class="font-semibold text-ink tabular-nums">' + avgScore + ' / 10</p></div>'
+          + '  <div><p class="text-xs text-muted mb-1">평균 풀이 시간</p><p class="font-semibold text-ink tabular-nums">' + fmtTimer(avgSec) + '</p></div>'
+          + '</div>'
+          + top3Html
+          + (count === 0
+              ? '<div class="py-16 text-center bg-white border border-rule rounded-lg">'
+                + '<p class="text-sm text-body mb-4">아직 등록된 기록이 없습니다. 첫 번째로 퀴즈에 도전해 보세요.</p>'
+                + '<button type="button" data-nav="quiz" class="px-5 py-2.5 text-sm font-semibold text-white bg-accent rounded-md">10문항 퀴즈 풀기</button>'
+                + '</div>'
+              : '<div class="bg-white border border-rule rounded-lg overflow-x-auto">'
+                + '<table class="w-full text-left border-collapse text-sm">'
+                + '  <thead><tr class="border-b border-rule text-xs text-muted bg-canvas">'
+                + '    <th class="py-3 px-4 font-medium w-16">순위</th>'
+                + '    <th class="py-3 px-4 font-medium">이름</th>'
+                + '    <th class="py-3 px-4 font-medium">반 / 소속</th>'
+                + '    <th class="py-3 px-4 font-medium">구분</th>'
+                + '    <th class="py-3 px-4 font-medium text-right">점수</th>'
+                + '    <th class="py-3 px-4 font-medium text-right">풀이 시간</th>'
+                + '    <th class="py-3 px-4 font-medium text-right">제출 시각</th>'
+                + '  </tr></thead><tbody>'
+                + rows.map(function (r, idx) {
+                    var isMine = state.lastRecordId && r.recordId === state.lastRecordId;
+                    return '<tr class="border-b border-rule last:border-b-0 ' + (isMine ? 'bg-accentSoft/70' : '') + '">'
+                      + '<td class="py-3.5 px-4 font-mono text-xs font-semibold tabular-nums ' + (idx < 3 ? 'text-accent' : 'text-muted') + '">' + (idx + 1) + '</td>'
+                      + '<td class="py-3.5 px-4 font-medium text-ink whitespace-nowrap">' + esc(r.name) + (isMine ? ' <span class="text-xs font-semibold text-accent ml-1">내 기록</span>' : '') + '</td>'
+                      + '<td class="py-3.5 px-4 text-body whitespace-nowrap">' + esc(r.className) + '</td>'
+                      + '<td class="py-3.5 px-4 text-xs text-muted whitespace-nowrap">' + esc(r.role) + '</td>'
+                      + '<td class="py-3.5 px-4 font-mono font-semibold text-ink text-right tabular-nums whitespace-nowrap">' + r.score + ' / ' + r.total + '</td>'
+                      + '<td class="py-3.5 px-4 font-mono text-body text-right tabular-nums whitespace-nowrap">' + fmtTimer(r.durationSec) + '</td>'
+                      + '<td class="py-3.5 px-4 font-mono text-xs text-muted text-right tabular-nums whitespace-nowrap">' + esc(fmtShortTs(r.timestamp)) + '</td>'
+                      + '</tr>';
+                  }).join('')
+                + '</tbody></table></div>')
+          + '</section>';
+      }
+
+      function render() {
+        renderHeader();
+        var root = document.getElementById('app-root');
+        if (state.view === 'glossary') root.innerHTML = renderGlossary();
+        else if (state.view === 'quiz') root.innerHTML = renderQuiz();
+        else root.innerHTML = renderLeaderboard();
+        bindEvents();
+      }
+
+      function bindEvents() {
+        var searchEl = document.getElementById('search-input');
+        if (searchEl) {
+          searchEl.addEventListener('input', function (e) {
+            state.search = e.target.value;
+            var filtered = getFilteredTerms();
+            var countEl = document.getElementById('glossary-count');
+            if (countEl) countEl.textContent = String(filtered.length);
+            var listEl = document.getElementById('glossary-list');
+            if (listEl) {
+              var tmp = document.createElement('div');
+              tmp.innerHTML = renderGlossary();
+              var fresh = tmp.querySelector('#glossary-list');
+              if (fresh) listEl.innerHTML = fresh.innerHTML;
+            }
+          });
+        }
+
+        var form = document.getElementById('quiz-start-form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = state.playerName.trim();
+            var cls = state.playerClassPreset === '__custom__' ? state.playerClassCustom.trim() : state.playerClassPreset;
+            if (!name || !cls) { showToast('이름과 반/소속을 입력해 주세요.'); return; }
+            state.quizItems = buildBalancedQuiz(state.quizzes, 10);
+            state.quizIndex = 0;
+            state.selectedOption = null;
+            state.answers = [];
+            state.elapsedSec = 0;
+            state.saveState = 'idle';
+            state.saveMessage = '';
+            state.reviewOnlyWrong = false;
+            state.quizPhase = 'active';
+            render();
+            startTimer();
+          });
+        }
+
+        var clsSel = document.getElementById('class-select');
+        if (clsSel) clsSel.addEventListener('change', function (e) { state.playerClassPreset = e.target.value; render(); });
+        var clsCustom = document.getElementById('class-custom');
+        if (clsCustom) clsCustom.addEventListener('input', function (e) { state.playerClassCustom = e.target.value; });
+        var nameInput = document.getElementById('player-name');
+        if (nameInput) nameInput.addEventListener('input', function (e) { state.playerName = e.target.value; });
+
+        var lbSel = document.getElementById('lb-class-select');
+        if (lbSel) lbSel.addEventListener('change', function (e) { state.lbClass = e.target.value; render(); });
+      }
+
+      /* ---------- Global Delegated Events ---------- */
+      document.addEventListener('click', function (e) {
+        var target = e.target.closest('[data-nav], [data-audience], [data-cat], [data-layout], [data-open-term], [data-toggle-study], [data-drawer-aud], [data-role], [data-answer], [data-review-filter], [data-lb-role], #toggle-unstudied, #reset-filters, #close-drawer, #drawer-backdrop, #toggle-compare, #quiz-next, #quiz-retry, #retry-save, #lb-refresh, #lb-toggle-best, #mobile-menu-toggle, #print-btn-nav, #print-btn-mobile');
+        if (!target) return;
+
+        if (target.hasAttribute('data-toggle-study')) {
+          e.stopPropagation();
+          toggleStudied(target.getAttribute('data-toggle-study'));
+          return;
+        }
+        if (target.hasAttribute('data-nav')) { setView(target.getAttribute('data-nav')); return; }
+        if (target.hasAttribute('data-audience')) {
+          state.audience = target.getAttribute('data-audience');
+          saveLS('myp_audience', state.audience);
+          render();
+          return;
+        }
+        if (target.hasAttribute('data-cat')) {
+          var nextCat = target.getAttribute('data-cat');
+          state.category = (state.category === nextCat && nextCat !== '전체') ? '전체' : nextCat;
+          render();
+          return;
+        }
+        if (target.hasAttribute('data-layout')) { state.layout = target.getAttribute('data-layout'); render(); return; }
+        if (target.hasAttribute('data-open-term')) { openDrawer(target.getAttribute('data-open-term')); return; }
+        if (target.hasAttribute('data-drawer-aud')) {
+          state.audience = target.getAttribute('data-drawer-aud');
+          state.drawerCompareAll = false;
+          saveLS('myp_audience', state.audience);
+          render();
+          renderDrawer();
+          return;
+        }
+        if (target.hasAttribute('data-role')) { state.playerRole = target.getAttribute('data-role'); render(); return; }
+        if (target.hasAttribute('data-answer')) {
+          if (state.selectedOption !== null) return;
+          var pick = Number(target.getAttribute('data-answer'));
+          var q = state.quizItems[state.quizIndex];
+          state.selectedOption = pick;
+          state.answers.push({ question: q, selectedIndex: pick, isCorrect: pick === q.answerIndex });
+          render();
+          return;
+        }
+        if (target.hasAttribute('data-review-filter')) {
+          state.reviewOnlyWrong = target.getAttribute('data-review-filter') === 'wrong';
+          render();
+          return;
+        }
+        if (target.hasAttribute('data-lb-role')) { state.lbRole = target.getAttribute('data-lb-role'); render(); return; }
+
+        switch (target.id) {
+          case 'toggle-unstudied': state.onlyUnstudied = !state.onlyUnstudied; render(); break;
+          case 'reset-filters': state.search = ''; state.category = '전체'; state.onlyUnstudied = false; render(); break;
+          case 'close-drawer':
+          case 'drawer-backdrop': closeDrawer(); break;
+          case 'toggle-compare': state.drawerCompareAll = !state.drawerCompareAll; renderDrawer(); break;
+          case 'quiz-next':
+            if (state.quizIndex + 1 < state.quizItems.length) {
+              state.quizIndex += 1;
+              state.selectedOption = null;
+              render();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              stopTimer();
+              state.quizPhase = 'result';
+              submitScore();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            break;
+          case 'quiz-retry':
+            state.quizPhase = 'lobby';
+            render();
+            break;
+          case 'retry-save': submitScore(); break;
+          case 'lb-refresh': refreshLeaderboard(); break;
+          case 'lb-toggle-best': state.lbBestOnly = !state.lbBestOnly; render(); break;
+          case 'mobile-menu-toggle':
+            var menu = document.getElementById('mobile-menu');
+            var open = menu.classList.toggle('hidden');
+            target.setAttribute('aria-expanded', String(!open));
+            break;
+          case 'print-btn-nav':
+          case 'print-btn-mobile':
+            if (state.view !== 'glossary') { state.view = 'glossary'; render(); }
+            setTimeout(function () { window.print(); }, 100);
+            break;
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && state.drawerTermId) { closeDrawer(); return; }
+        if (state.view === 'quiz' && state.quizPhase === 'active' && !state.drawerTermId) {
+          if (['1', '2', '3', '4'].indexOf(e.key) >= 0 && state.selectedOption === null) {
+            var btn = document.querySelector('[data-answer="' + (Number(e.key) - 1) + '"]');
+            if (btn) btn.click();
+          } else if (e.key === 'Enter' && state.selectedOption !== null) {
+            var nextBtn = document.getElementById('quiz-next');
+            if (nextBtn) nextBtn.click();
+          }
+        }
+      });
+
+      initData();
+    })();
+  </script>
+</body>
+</html>

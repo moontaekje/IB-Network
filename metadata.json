@@ -1,0 +1,6 @@
+{
+  "name": "MYP 용어길잡이",
+  "description": "학생·학부모·교원을 위한 IB MYP 핵심 용어 정리, 10문항 퀴즈, 반 전체 순위표 및 Google Apps Script 배포 웹앱",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
